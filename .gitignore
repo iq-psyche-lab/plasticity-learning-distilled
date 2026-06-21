@@ -1,0 +1,179 @@
+# =============================================================================
+# Plasticity & Learning Distilled — .gitignore  (Psyche L1)
+# =============================================================================
+
+# ── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+
+# Distribution / Packaging
+.Python
+build/
+dist/
+eggs/
+.eggs/
+*.egg-info/
+*.egg
+MANIFEST
+sdist/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ── Jupyter Notebook ─────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+profile_default/
+ipython_config.py
+
+# ── NumPy / SciPy cache ──────────────────────────────────────────────────────
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.joblib
+
+# ── 가소성·학습 실험 산출물 ──────────────────────────────────────────────────
+# Ca²⁺ 동역학·CaMKII 활성화, STDP 가중치 진화, Hopfield 인출, 헵 vs 역전파 비교의 직렬화 결과
+ltp_runs/              # Ca²⁺ → CaMKII → AMPA 분자 경로
+stdp_runs/             # STDP 창·가중치 진화
+hopfield_runs/         # 엔그램 네트워크 저장·인출·용량
+engram_sims/           # 엔그램 활성·재활성화 시뮬레이션
+backprop_vs_hebb/      # 생물 vs 역전파 학습 곡선
+consolidation_runs/    # 수면 재활성화·재응고화
+*.weights
+*.trials
+
+# ── Experiment outputs ───────────────────────────────────────────────────────
+# 생성된 그림 (각 챕터)
+# Ch1: 가소성 종류 지형도 · 헵 규칙 도식
+# Ch2: LTP 유도 곡선 · NMDA 코인시던스 · Ca²⁺→CaMKII→AMPA 경로 · LTD Ca²⁺ 역치
+# Ch3: STDP 비대칭 창 · 가중치 분포 자기조직화 · 삼중 STDP
+# Ch4: 광유전 엔그램 활성·재활성화 · 인출 실패 도식
+# Ch5: 해마–피질 전이 · 수면 SWR · 재응고화 창
+# Ch6: 역전파 비현실성 도식 · 예측 부호화 · CHL · 3인자 규칙
+# Ch7: LTP 시뮬레이션 · STDP 구현 · Hopfield 용량 · 헵 vs 역전파 수렴
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.pdf
+*.gif
+*.mp4
+
+# 결과 / 로그
+results/
+outputs/
+logs/
+runs/
+*.log
+*.csv
+*.tsv
+
+# ── 매개변수 sweep ───────────────────────────────────────────────────────────
+# 자극 빈도 sweep · Ca²⁺ 역치 sweep · STDP A±/τ± sweep · Hopfield 부하 앙상블
+sweeps/
+param_studies/
+*.db
+*.sqlite
+*.sqlite3
+
+# ── 대규모 시뮬레이션 cache ──────────────────────────────────────────────────
+sim_cache/
+ensemble_cache/
+batch_results/
+
+# ── IDE / Editor ─────────────────────────────────────────────────────────────
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+*.code-workspace
+*.swp
+*.swo
+*~
+\#*\#
+.\#*
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+.directory
+
+# ── Documentation build ──────────────────────────────────────────────────────
+docs/_build/
+docs/generated/
+site/
+.mkdocs_cache/
+
+# ── LaTeX / 수식 PDF 빌드 ────────────────────────────────────────────────────
+# 일부 문서가 .tex 로 분자 경로·학습 규칙 수식 export 하는 경우 대비
+*.aux
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.toc
+*.out
+*.bbl
+*.blg
+*.dvi
+*.lof
+*.lot
+
+# ── Secrets / Credentials ────────────────────────────────────────────────────
+.env.local
+.env.*.local
+secrets.py
+credentials.json
+*.pem
+*.key
+
+# ── Test / lint cache ────────────────────────────────────────────────────────
+.hypothesis/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+
+# ── 데이터 (참조 데이터 보존, 원자료는 제외) ─────────────────────────────────
+# 주의: 전기생리·이미징 등 원자료는 데이터 정책·용량에 따라 커밋 금지
+data/
+datasets/
+raw/
+processed/
+recordings/
+!data/.gitkeep
